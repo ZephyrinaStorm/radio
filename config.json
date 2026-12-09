@@ -1,9 +1,9 @@
 {
   "radioUrl": "https://furzona.radio/listen/clubradio/stream.mp3",
-  "width": 1280,
-  "height": 720,
-  "fps": 15,
-  "videoBitrate": "1500k",
+  "width": 640,
+  "height": 360,
+  "fps": 10,
+  "videoBitrate": "400k",
   "audioBitrate": "128k",
   "wallpaperSeconds": 0,
   "visualizer": false,
