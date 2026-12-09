@@ -17,7 +17,18 @@ function start(){
  child=spawn(ff,args,{stdio:['ignore','ignore','pipe']});
  child.stderr.on('data',b=>process.stderr.write(b.toString().split(key).join('[REDACTED]')));
  child.on('error',e=>console.error('FFmpeg launch failed:',e.code));
- child.on('close',code=>{clearTimeout(rotation);child=null;if(!stopping){console.log('Relay exited:',code,'; retry in 5 seconds');retry=setTimeout(start,5000)}});
+ child.on('close', (code, signal) => {
+    clearTimeout(rotation);
+    child = null;
+
+    console.log('FFmpeg exit code:', code);
+    console.log('FFmpeg exit signal:', signal);
+
+    if (!stopping) {
+        console.log('Retrying in 5 seconds');
+        retry = setTimeout(start, 5000);
+    }
+});
  if(list.length>1 && c.wallpaperSeconds>0) rotation=setTimeout(()=>{index++;child?.kill('SIGTERM')},c.wallpaperSeconds*1000);
 }
 for(const sig of ['SIGINT','SIGTERM'])process.on(sig,()=>{stopping=true;clearTimeout(retry);clearTimeout(rotation);child?.kill('SIGTERM');setTimeout(()=>process.exit(0),3000).unref()});
