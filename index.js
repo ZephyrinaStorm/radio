@@ -12,7 +12,7 @@ function start(){
  const w=c.width,h=c.height,f=c.fps;
  const base=`[0:v]scale=${w}:${h}:force_original_aspect_ratio=increase,crop=${w}:${h},setsar=1,format=yuv420p`;
  const filter=c.visualizer?`${base}[bg];[1:a]showwaves=s=${w-160}x120:mode=cline:rate=${f}:colors=${c.accent},format=rgba[wave];[bg][wave]overlay=80:${h-180}[v]`:`${base}[v]`;
- const args=['-hide_banner','-loglevel','warning','-loop','1','-framerate',String(f),'-i',image,'-reconnect','1','-reconnect_streamed','1','-reconnect_delay_max','5','-rw_timeout','15000000','-i',c.radioUrl,'-filter_complex',filter,'-map','[v]','-map','1:a:0','-c:v','libx264','-preset','ultrafast','-tune','zerolatency','-pix_fmt','yuv420p','-r',String(f),'-g',String(f*2),'-b:v',c.videoBitrate,'-maxrate',c.videoBitrate,'-bufsize',String(parseInt(c.videoBitrate)*2)+'k','-c:a','aac','-b:a',c.audioBitrate,'-ar','44100','-ac','2','-f','flv','rtmps://a.rtmps.youtube.com/live2/'+key];
+ const args=['-hide_banner','-loglevel','warning','-loop','1','-framerate',String(f),'-i',image,'-reconnect','1','-reconnect_streamed','1','-reconnect_delay_max','5','-rw_timeout','15000000','-i',c.radioUrl,'-filter_complex',filter,'-map','[v]','-map','1:a:0','-c:v','libx264','-preset','ultrafast','-tune','zerolatency','-threads','1','-pix_fmt','yuv420p','-r',String(f),'-g',String(f*2),'-b:v',c.videoBitrate,'-maxrate',c.videoBitrate,'-bufsize',String(parseInt(c.videoBitrate)*2)+'k','-c:a','aac','-b:a',c.audioBitrate,'-ar','44100','-ac','2','-f','flv','rtmps://a.rtmps.youtube.com/live2/'+key];
  console.log('Starting relay with '+list[index%list.length]);
  child=spawn(ff,args,{stdio:['ignore','ignore','pipe']});
  child.stderr.on('data',b=>process.stderr.write(b.toString().split(key).join('[REDACTED]')));
