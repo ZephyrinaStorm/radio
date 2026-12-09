@@ -1,1 +1,12 @@
-{"radioUrl":"https://furzona.radio/listen/clubradio/stream.mp3","width":1920,"height":1080,"fps":30,"videoBitrate":"4500k","audioBitrate":"128k","wallpaperSeconds":300,"visualizer":true,"accent":"0xC084FC","announcement":"Furzona Club Radio | furzona.club | Independent authorized relay"}
+{
+  "radioUrl": "https://furzona.radio/listen/clubradio/stream.mp3",
+  "width": 1280,
+  "height": 720,
+  "fps": 30,
+  "videoBitrate": "2500k",
+  "audioBitrate": "128k",
+  "wallpaperSeconds": 0,
+  "visualizer": false,
+  "accent": "0xC084FC",
+  "announcement": "Furzona Club Radio"
+}
