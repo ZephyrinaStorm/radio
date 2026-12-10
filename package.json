@@ -1,0 +1,1 @@
+{"name":"furzona-radio-relay","version":"2.0.0","private":true,"scripts":{"start":"node index.js"},"engines":{"node":">=22"},"dependencies":{"ffmpeg-static":"5.2.0"}}
